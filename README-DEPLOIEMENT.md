@@ -107,6 +107,11 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 - Demande de transport : 3 solutions d'achat en blocs simplifiés (rang, transporteur, prix, marge, véhicule) avec picto (i) ouvrant le détail du calcul ; tableau des solutions classé (rang 1, 2, 3…).
 - Facturer : sélecteur de période sur fond blanc.
 
+## v8.3 — Date de création et ADV
+
+- Carte d'un devis (liste mobile) : ligne « Créé le JJ/MM/AAAA par ADV ».
+- Synthèse et PDF : lignes ADV, Créé le, et Modifié le (avec l'auteur s'il diffère de l'ADV).
+
 ## v8.2 — Détail d'une solution d'achat
 
 - Le bouton (i) d'une solution à l'étape Achat ouvre un tableau, une ligne par information : transporteur, flux, camion, grille, véhicule, zone, validité ; chaque poste du prix (forfait, km et heures au-delà, suppléments, débord A → B) ; prix d'achat ; vente, marge et taux ; interlocuteur, téléphone cliquable, e-mail ; points à vérifier (débord non renseigné, grille échue).
