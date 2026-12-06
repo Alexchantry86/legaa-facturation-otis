@@ -107,6 +107,12 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 - Demande de transport : 3 solutions d'achat en blocs simplifiés (rang, transporteur, prix, marge, véhicule) avec picto (i) ouvrant le détail du calcul ; tableau des solutions classé (rang 1, 2, 3…).
 - Facturer : sélecteur de période sur fond blanc.
 
+## v8.4 — Contact pour réserver le transport
+
+- Fiche transporteur : bloc « Réservation du transport » (contact pour réserver, téléphone, e-mail, consignes).
+- Devis, étape Achat : chaque carte affiche le contact de réservation (téléphone cliquable, consignes) ; à défaut le contact général. Le détail (i) a une rubrique Réservation du transport.
+- Synthèse et PDF : ligne Réservation du transporteur retenu.
+
 ## v8.3 — Date de création et ADV
 
 - Carte d'un devis (liste mobile) : ligne « Créé le JJ/MM/AAAA par ADV ».
