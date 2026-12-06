@@ -110,6 +110,7 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 ## v8.2 — Détail d'une solution d'achat
 
 - Le bouton (i) d'une solution à l'étape Achat ouvre un tableau, une ligne par information : transporteur, flux, camion, grille, véhicule, zone, validité ; chaque poste du prix (forfait, km et heures au-delà, suppléments, débord A → B) ; prix d'achat ; vente, marge et taux ; interlocuteur, téléphone cliquable, e-mail ; points à vérifier (débord non renseigné, grille échue).
+- Synthèse et PDF de synthèse : ligne ADV (qui a créé le devis, date, et dernière modification par une autre personne). Le nom est enregistré à la création ; les devis plus anciens affichent l'e-mail.
 
 ## v8.1 — Gerbage sans limite de niveaux
 

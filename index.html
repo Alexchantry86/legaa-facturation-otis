@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pilotage">
-<!-- Version : v8.2 · 06/12/2026 (Devis transport : détail d'une solution d'achat en tableau, une ligne par information) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
+<!-- Version : v8.2 · 06/12/2026 (Devis transport : détail d'une solution d'achat en tableau, une ligne par information ; ADV dans la synthèse et le PDF) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -1836,8 +1836,8 @@ var STORE = (function () {
 
   /* ---- Transports ---- */
   function listTransports() { return db.collection('transports').orderBy('createdAt', 'desc').limit(1000).get().then(function (q) { return q.docs.map(function (d) { var x = d.data(); x.id = d.id; x.createdAt = tsToIso(x.createdAt); x.updatedAt = x.updatedAt ? tsToIso(x.updatedAt) : ''; return x; }); }); }
-  function addTransport(t) { var x = clean(t); x.createdAt = TS(); x.createdBy = profile.email; return db.collection('transports').add(x).then(function (r) { return log('transport', (t.date || '') + ' ' + t.cp + ' ' + t.veh + ' ' + t.total + ' €').then(function () { return r.id; }); }); }
-  function updateTransport(id, patch) { var x = clean(patch); x.updatedAt = TS(); x.updatedBy = profile.email; return db.doc('transports/' + id).update(x).then(function () { return log('transport', id + ' ' + JSON.stringify(patch)); }); }
+  function addTransport(t) { var x = clean(t); x.createdAt = TS(); x.createdBy = profile.email; x.createdByName = profile.name || profile.email; return db.collection('transports').add(x).then(function (r) { return log('transport', (t.date || '') + ' ' + t.cp + ' ' + t.veh + ' ' + t.total + ' €').then(function () { return r.id; }); }); }
+  function updateTransport(id, patch) { var x = clean(patch); x.updatedAt = TS(); x.updatedBy = profile.email; x.updatedByName = profile.name || profile.email; return db.doc('transports/' + id).update(x).then(function () { return log('transport', id + ' ' + JSON.stringify(patch)); }); }
   function deleteTransport(id) { return db.doc('transports/' + id).delete().then(function () { return log('transport', 'Suppression ' + id); }); }
 
   /* ---- Utilisateurs ----
@@ -5330,7 +5330,7 @@ function vTrSyn(){ var D = trSynData(), I = D.I, cls = mgClass(D.pc), T = trTot(
     '<tr><th>Livraison</th><td>'+esc((I.date ? E.frDate(I.date)+' · ' : '')+I.cp+' '+I.ville)+' · flux '+FLUX[I.flux === 'ab' ? 'ab' : 'aa']+(I.hayon ? ' · hayon' : '')+(I.grue ? ' · grue' : '')+(I.man ? ' · manutentionnaire' : '')+'</td></tr>'+
     '<tr><th>Colis</th><td>'+T.n+' colis · '+fr(T.kg, 0)+' kg · '+fr(T.m3, 2)+' m³</td></tr>'+
     '<tr><th>Camion(s)</th><td>'+esc(trWhat(D.cd))+'</td></tr>'+
-    '<tr><th>Transporteur</th><td>'+(D.P ? esc(D.P.x.carrier)+' · '+eur(D.P.x.price)+' HT' : '—')+'</td></tr>'+(I.obs ? '<tr><th>Observation</th><td>'+esc(I.obs)+'</td></tr>' : '')+'</tbody></table>';
+    '<tr><th>Transporteur</th><td>'+(D.P ? esc(D.P.x.carrier)+' · '+eur(D.P.x.price)+' HT' : '—')+'</td></tr><tr><th>ADV</th><td>'+esc(trAdv().txt)+'</td></tr>'+(I.obs ? '<tr><th>Observation</th><td>'+esc(I.obs)+'</td></tr>' : '')+'</tbody></table>';
   h += '<div class="trrefs"><label class="fld"><span class="lbl">N° de devis</span><input class="trref" id="t_ndev" value="'+esc(I.ndev || '')+'" placeholder="ex. DEV-2026-0412"></label><label class="fld"><span class="lbl">N° de PO</span><input class="trref" id="t_po" value="'+esc(I.po || '')+'" placeholder="ex. P04211"></label>'+(I.tid && ST.trRO && trLocked(I.tstatus) ? '<span class="small muted">modifiables après validation</span>' : '')+'</div>';
   h += '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn" data-trpdf'+(TRW.busy ? ' disabled' : '')+'>'+(TRW.busy ? 'Préparation du PDF…' : 'Télécharger le PDF de synthèse')+'</button><span class="small muted">à joindre au bon de commande (PO) dans Odoo</span><span class="sp"></span>'+(ST.trRO && trLocked(I.tstatus) ? '' : '<button class="btn pri" data-a="addTr"'+(role() === 'lecture' || D.sell === null ? ' disabled' : '')+'>'+(I.tid ? 'Valider de nouveau' : 'Valider le transport')+'</button>')+'</div>';
   return h + '</div></div>'; }
@@ -5740,7 +5740,7 @@ function trPdf(){ if (!window.jspdf){ toast('Bibliothèque PDF non chargée'); r
     doc.autoTable = function(o){ if (o.head) o.head = o.head.map(_cl); if (o.body) o.body = o.body.map(_cl); return _at(o); };
     doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, ink); doc.text(CH ? 'Plan de chargement'+(I.ref ? ' · '+I.ref : '') : 'Transport · synthèse', M, y); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, mut); doc.text('LEGAA · Pilotage Logistique · édité le '+new Date().toLocaleDateString('fr-FR')+' par '+((ST.user || {}).name || ''), M, y + 5); y += 12;
     var rows = CH ? [['ID', I.num || '—'], ['Client', I.client || '—'], ['Référence', I.ref || '—'], ['N° PO', I.po || '—'], ['N° bon de préparation', I.bp || '—'], ['N° bon de livraison', I.bl || '—'], ['Contraintes', [I.hayon ? 'hayon' : '', I.grue ? 'grue' : ''].filter(Boolean).join(', ') || '—'], ['Colis', T.n+' colis · '+fr(T.kg, 0)+' kg · '+fr(T.m3, 2)+' m³'], ['Camion(s)', trWhat(cd)]] : [].concat(I.tnum || I.ndev || I.po ? [['Références', [I.tnum ? 'ID '+I.tnum : '', I.ndev ? 'devis '+I.ndev : '', I.po ? 'PO '+I.po : ''].filter(Boolean).join(' · ')]] : []).concat([['Client', trClient(I)+(I.cm ? ' · '+I.cm : '')+(I.cmd ? ' · '+I.cmd : '')], ['Livraison', (I.date ? E.frDate(I.date)+' · ' : '')+I.cp+' '+I.ville+' · flux '+FLUX[I.flux === 'ab' ? 'ab' : 'aa']], ['Contraintes', [I.hayon ? 'hayon' : '', I.grue ? 'grue' : '', I.man ? 'manutentionnaire' : ''].filter(Boolean).join(', ') || '—'],
-      ['Colis', T.n+' colis · '+fr(T.kg, 0)+' kg · '+fr(T.m3, 2)+' m³'], ['Camion(s)', trWhat(cd)], ['Transporteur', D.P ? D.P.x.carrier+(D.P.picked ? ' (retenu)' : '') : '—'], ['Achat HT', D.buy !== null ? eur(D.buy) : '—'], ['Vente HT', D.sell !== null ? eur(D.sell) : 'sur devis'], ['Marge', D.mg !== null ? n2(D.mg)+' € · '+fr(D.pc, 1)+' %' : '—']]).concat(I.obs ? [['Observation', I.obs]] : []);
+      ['Colis', T.n+' colis · '+fr(T.kg, 0)+' kg · '+fr(T.m3, 2)+' m³'], ['Camion(s)', trWhat(cd)], ['Transporteur', D.P ? D.P.x.carrier+(D.P.picked ? ' (retenu)' : '') : '—'], ['ADV', trAdv().txt], ['Achat HT', D.buy !== null ? eur(D.buy) : '—'], ['Vente HT', D.sell !== null ? eur(D.sell) : 'sur devis'], ['Marge', D.mg !== null ? n2(D.mg)+' € · '+fr(D.pc, 1)+' %' : '—']]).concat(I.obs ? [['Observation', I.obs]] : []);
     doc.autoTable({ startY:y, body:rows, theme:'plain', styles:{ fontSize:9.5, cellPadding:1.6, textColor:ink }, columnStyles:{ 0:{ fontStyle:'bold', cellWidth:34, textColor:mut } }, margin:{ left:M, right:M } }); y = doc.lastAutoTable.finalY + 6;
     if (D.P) { doc.autoTable({ startY:y, head:[['Camion', 'Grille', 'Solution', 'Achat HT']], body:D.P.x.per.map(function(q, k){ return [String(k + 1), q.G.label, q.what, n2(q.price)]; }), theme:'grid', styles:{ fontSize:8.5, cellPadding:1.6 }, headStyles:{ fillColor:[29, 32, 36] }, columnStyles:{ 3:{ halign:'right' } }, margin:{ left:M, right:M } }); y = doc.lastAutoTable.finalY + 6; }
     doc.autoTable({ startY:y, head:[['Colis', 'L × l × H (mm)', 'Poids', 'Qté', 'Gerbable']], body:trItems().map(function(it){ return [it.name || '', [it.L, it.W, it.H].join(' × '), it.kg === '' ? '' : fr(trNum(it.kg) || 0, 0)+' kg', String(it.qty || ''), it.stack ? 'oui' : 'non']; }), theme:'grid', styles:{ fontSize:8.5, cellPadding:1.6 }, headStyles:{ fillColor:[29, 32, 36] }, margin:{ left:M, right:M } });
@@ -5768,6 +5768,13 @@ function trDoc(){ var D = trSynData(), I = D.I, T = trTot(), cd = D.cd;
   if (D.P){ t.buyCarrier = D.P.x.carrier; t.buyWhat = D.P.x.per.map(function(q){ return q.what; }).join(' | '); t.buyPrice = D.P.x.price; t.buyPicked = !!D.P.picked; t.marge = D.mg; t.margePct = D.pc === null ? null : Math.round(D.pc * 10) / 10; }
   return { t:t, D:D }; }
 function trId(t){ return t.num || 'TR-'+String(t.id || '').slice(0, 6).toUpperCase(); }
+/* ADV qui a paramétré le devis (créateur) et dernière modification */
+function trAdv(){ var I = trIn(), t = I.tid ? ((ST.transports || []).filter(function(x){ return x.id === I.tid; })[0] || ST.trRef) : null, P = STORE.profile || {};
+  var nm = function(em, n){ if (n && n !== em) return n; var u = (ST.users || []).filter(function(x){ return String(x.email).toLowerCase() === String(em || '').toLowerCase(); })[0]; return (u && u.name) || em || ''; };
+  var d = function(iso){ return iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : ''; };
+  if (!t) return { who:nm(P.email, P.name), txt:nm(P.email, P.name)+' · devis non enregistré' };
+  var c = nm(t.createdBy, t.createdByName), u = t.updatedBy ? nm(t.updatedBy, t.updatedByName) : '';
+  return { who:c, txt:(c || '—')+(t.createdAt ? ' · créé le '+d(t.createdAt) : '')+(u && u !== c ? ' · modifié par '+u+(t.updatedAt ? ' le '+d(t.updatedAt) : '') : (t.updatedAt && u ? ' · modifié le '+d(t.updatedAt) : '')) }; }
 function trSaveDoc(t){ var I = trIn(); if (!I.tid){ I.tnum = chNewNum().replace(/^CH/, 'TR'); t.num = I.tnum; } return (I.tid ? STORE.updateTransport(I.tid, t).then(function(){ return I.tid; }) : STORE.addTransport(t)).then(function(id){ I.tid = id; I.tstatus = t.status; ST.transports = null; loadTransports(); return id; }); }
 function trDraft(){ if (role() === 'lecture') return; if ($('tform')) trSave(); var I = trIn(), X = trDoc(), t = X.t; t.status = I.tstatus && I.tstatus !== 'brouillon' ? I.tstatus : 'brouillon';
   trSaveDoc(t).then(function(){ I.savedAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }); toast(t.status === 'brouillon' ? 'Brouillon enregistré' : 'Modifications enregistrées'); render(); }, function(e){ toast('Enregistrement impossible : '+e.message); }); }
