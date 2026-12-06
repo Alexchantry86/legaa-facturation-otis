@@ -107,6 +107,16 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 - Demande de transport : 3 solutions d'achat en blocs simplifiés (rang, transporteur, prix, marge, véhicule) avec picto (i) ouvrant le détail du calcul ; tableau des solutions classé (rang 1, 2, 3…).
 - Facturer : sélecteur de période sur fond blanc.
 
+## v8.6 — Contact pour réserver visible
+
+- Page d'un transporteur : bandeau « Contact pour réserver » en tête, au-dessus des grilles, avec un bouton Renseigner / Modifier qui ouvre la fiche.
+- L'onglet (et l'option mobile) Fiche devient « Fiche et contacts ».
+
+## v8.5 — Statut géré depuis la synthèse
+
+- Listes (cartes mobiles et tableau) : plus de menu de statut, seulement la pastille colorée.
+- Synthèse du devis : bloc Statut avec les actions permises — brouillon : Annuler ; validé : Marquer facturé, Annuler ; facturé : Repasser en validé (administrateur) ; annulé : Réactiver en brouillon. L'annulation demande une confirmation.
+
 ## v8.4 — Contact pour réserver le transport
 
 - Fiche transporteur : bloc « Réservation du transport » (contact pour réserver, téléphone, e-mail, consignes).
