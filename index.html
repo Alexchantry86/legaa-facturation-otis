@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pilotage">
-<!-- Version : v8.6 · 06/12/2026 (Transporteurs : contact pour réserver affiché en tête du transporteur, onglet Fiche et contacts ; statut géré depuis la synthèse) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
+<!-- Version : v8.7 · 08/12/2026 (Devis transport : enregistrement automatique dès l'étape 1 puis toutes les 10 s ; achat : autre transporteur et type de transport, prix forcé) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -1302,7 +1302,7 @@ table.info-t td.nowrap{white-space:nowrap}
 .trc th,.trc td{text-align:center;vertical-align:middle}.trc th:nth-child(2),.trc td:nth-child(2){text-align:left}.trc td input.tri{text-align:center}.trc td:nth-child(2) input.tri{text-align:left}.trc .trg-sub td{text-align:left}.trgrp{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;background:var(--surface-2,#f3f5f8)}.trgrp .fld{display:flex;flex-direction:column;gap:3px;font-size:12.5px}.trg-row td{border-bottom:0}.trg-sub td{padding-top:0}
 .trrefs{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}.trrefs .fld{display:flex;flex-direction:column;gap:3px}.trrefs input{width:200px}.trro input.trref{pointer-events:auto;opacity:1}
 .trnavh{display:flex;align-items:center;gap:8px;margin-left:auto}.trnavh .tab[disabled]{opacity:.4;cursor:default}
-.trw-back{display:flex;gap:10px;align-items:center;margin:0 0 10px}.trl-top{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:16px}.trl-new{display:inline-flex;align-items:center;gap:10px;font-size:17px;padding:14px 24px;min-height:56px}.trl-cont{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 16px}.trlm,.trl-mb{display:none}.trl-mk{display:none}@media (max-width:700px){.trl-top{margin-bottom:12px}.trl-new{width:100%;justify-content:center}.trl-cont{width:100%}.kpis.trl-k,.trl-tw,.trl-ph .sp,.trl-ph .muted{display:none}.trlm{display:flex;flex-direction:column;gap:8px;padding:10px}.trl-mb{display:flex;gap:8px;align-items:flex-end}.trl-mb .fld{flex:1;min-width:0}.trl-mb select{width:100%}.trl-mk{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.trl-chips{display:flex;gap:6px}.trl-chip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid #c9d1da;background:#fff;border-radius:3px;font:inherit;color:inherit;cursor:pointer}.trl-chip b{font-size:18px}.trl-chip span{font-size:12px;color:#5b6570}.trl-chip.on{border-color:#1d2329;background:#1d2329;color:#fff}.trl-chip.on span{color:#d5dbe1}.trl-sum{font-size:13px;color:#5b6570}.trl-sum b{color:#1d2329}.chopt.trl-f{padding-bottom:4px;gap:8px}.chopt.trl-f .fld{flex:1 1 40%;min-width:0}.chopt.trl-f .fld select{width:100%}.chopt.trl-f .chq{flex-basis:100%}.chopt.trl-f .chq>span{display:none}.chopt.trl-f .fld:not(.chq){display:none}.chopt.trl-f.open .fld{display:flex}.chopt.trl-f .btn{flex-basis:100%}.trl-mb .btn{min-height:38px;padding:0 14px}.trc{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid #d5dbe1;border-radius:3px;background:#fff;cursor:pointer}.trc.excl{opacity:.55}.trc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.trc-h b{font-size:15px}.trc .l2{font-size:14px}.trc .l3{font-size:12.5px;color:#5b6570}.trc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-top:6px;border-top:1px solid #eceff2;font-size:13.5px}.trc-f select{max-width:130px;font-size:13px;padding:4px}}.bx{width:100%;border-collapse:collapse;font-size:14px}.bx th,.bx td{padding:7px 0;border-bottom:1px solid var(--line-2);vertical-align:top;background:none}.bx th{text-align:left;font-family:inherit;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:400;color:#5b6570;padding-right:12px;width:55%}.bx td{text-align:right;overflow-wrap:anywhere}.bx tr.bx-s th{padding:14px 0 4px;font-family:var(--f-label);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a939c;border-bottom:1px solid #c9d1da;width:auto}.bx tr.bx-s:first-child th{padding-top:0}.bx tr.bx-t th,.bx tr.bx-t td{color:#1d2329;font-weight:600}.bx .bx-n{font-family:var(--f-num);white-space:nowrap}.bx tr.bx-w td{text-align:left;color:#9a5b00;font-size:13px}.trst-row{align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px;padding:10px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}.trst{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid #c9d1da;color:#3b434c;white-space:nowrap}.trst.s-valide{border-color:#1e7b3c;color:#1e7b3c}.trst.s-facture{background:#1d2329;border-color:#1d2329;color:#fff}.trst.s-annule{color:#8a939c;text-decoration:line-through}
+.trw-back{display:flex;gap:10px;align-items:center;margin:0 0 10px}.trl-top{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:16px}.trl-new{display:inline-flex;align-items:center;gap:10px;font-size:17px;padding:14px 24px;min-height:56px}.trl-cont{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 16px}.trlm,.trl-mb{display:none}.trl-mk{display:none}@media (max-width:700px){.trl-top{margin-bottom:12px}.trl-new{width:100%;justify-content:center}.trl-cont{width:100%}.kpis.trl-k,.trl-tw,.trl-ph .sp,.trl-ph .muted{display:none}.trlm{display:flex;flex-direction:column;gap:8px;padding:10px}.trl-mb{display:flex;gap:8px;align-items:flex-end}.trl-mb .fld{flex:1;min-width:0}.trl-mb select{width:100%}.trl-mk{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.trl-chips{display:flex;gap:6px}.trl-chip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid #c9d1da;background:#fff;border-radius:3px;font:inherit;color:inherit;cursor:pointer}.trl-chip b{font-size:18px}.trl-chip span{font-size:12px;color:#5b6570}.trl-chip.on{border-color:#1d2329;background:#1d2329;color:#fff}.trl-chip.on span{color:#d5dbe1}.trl-sum{font-size:13px;color:#5b6570}.trl-sum b{color:#1d2329}.chopt.trl-f{padding-bottom:4px;gap:8px}.chopt.trl-f .fld{flex:1 1 40%;min-width:0}.chopt.trl-f .fld select{width:100%}.chopt.trl-f .chq{flex-basis:100%}.chopt.trl-f .chq>span{display:none}.chopt.trl-f .fld:not(.chq){display:none}.chopt.trl-f.open .fld{display:flex}.chopt.trl-f .btn{flex-basis:100%}.trl-mb .btn{min-height:38px;padding:0 14px}.trc{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid #d5dbe1;border-radius:3px;background:#fff;cursor:pointer}.trc.excl{opacity:.55}.trc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.trc-h b{font-size:15px}.trc .l2{font-size:14px}.trc .l3{font-size:12.5px;color:#5b6570}.trc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-top:6px;border-top:1px solid #eceff2;font-size:13.5px}.trc-f select{max-width:130px;font-size:13px;padding:4px}}.bx{width:100%;border-collapse:collapse;font-size:14px}.bx th,.bx td{padding:7px 0;border-bottom:1px solid var(--line-2);vertical-align:top;background:none}.bx th{text-align:left;font-family:inherit;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:400;color:#5b6570;padding-right:12px;width:55%}.bx td{text-align:right;overflow-wrap:anywhere}.bx tr.bx-s th{padding:14px 0 4px;font-family:var(--f-label);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a939c;border-bottom:1px solid #c9d1da;width:auto}.bx tr.bx-s:first-child th{padding-top:0}.bx tr.bx-t th,.bx tr.bx-t td{color:#1d2329;font-weight:600}.bx .bx-n{font-family:var(--f-num);white-space:nowrap}.bx tr.bx-w td{text-align:left;color:#9a5b00;font-size:13px}.tr-man{margin-top:16px;padding:12px;border:1px dashed #c9d1da;border-radius:3px;display:grid;gap:8px}.tr-man.pick{border:1px solid var(--ok,#1e7b3c);border-style:solid;background:#f3f8f4}.tr-man-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.tr-man-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}.tr-man-f .fld{min-width:200px;flex:1 1 220px}.tr-man-f select,.tr-man-f input{width:100%}.tr-man-ck{display:flex;align-items:center;gap:8px;flex:0 0 auto;align-self:center;white-space:nowrap}.tr-man-ck input{width:auto;margin:0}.tr-man-r{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}.trst-row{align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px;padding:10px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}.trst{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid #c9d1da;color:#3b434c;white-space:nowrap}.trst.s-valide{border-color:#1e7b3c;color:#1e7b3c}.trst.s-facture{background:#1d2329;border-color:#1d2329;color:#fff}.trst.s-annule{color:#8a939c;text-decoration:line-through}
 .trpi{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font:600 11px/1 Georgia,serif;font-style:italic;color:var(--ink-2);cursor:pointer;margin-left:4px;vertical-align:1px}.trpi:hover{border-color:var(--ink);color:var(--ink)}
 .mgp{display:inline-block;padding:1px 7px;border-radius:10px;font-weight:600;font-size:12.5px}.mgp.mg-r{background:#fdecea;color:#b42318}.mgp.mg-o{background:#fff4e5;color:#b45309}.mgp.mg-g{background:#e9f6ee;color:#1e7b3c}
 .prt{width:100%;border-collapse:collapse}.prt th,.prt td{padding:6px 8px;border-bottom:1px solid var(--line-2);text-align:left}.prt .n{text-align:right;white-space:nowrap}.prt tr.grp th{background:var(--surface-2,#f3f5f8);font-size:12.5px}.prt tr.sub td{font-style:italic}.prt tr.tot td{font-weight:600;border-top:1px solid var(--ink-2)}
@@ -5192,7 +5192,19 @@ function trBuy(cd0){ var cd = cd0 || trCand(); if (!cd) return null; var by = {}
 var TR_K = [1.2, 1.3, 1.4];
 function trSellVal(expl){ if (trOtis()){ var V = trSell(); return V && V.ok ? V.total : null; } var I = trIn(), v = trNum(I.sellMan); if (v !== null && v > 0) return v; if (expl) return null;
   var P = trBuyPicked(trBuy()); return P ? Math.round(P.x.price * (+I.sellK || 1.3)) : null; }
-function trBuyPicked(B){ var P = ST.trPick, ok = B ? B.ok : []; if (P){ var x = ok.filter(function(o){ return o.id === P; })[0]; if (x) return { x:x, picked:true }; } return ok[0] ? { x:ok[0], picked:false } : null; }
+/* ---- achat : solution choisie à la main (transporteur, puis type de transport ; prix de la grille ou prix forcé) ---- */
+function trManCar(id){ return carriers().filter(function(c){ return (c.id || c.name) === id; })[0] || null; }
+function trManOpts(c){ var cd = trCand(), out = []; if (!c || !cd) return out;
+  (c.grids || []).forEach(function(G){ if (G.active === false) return; var veh = G.kind !== 'messagerie' && G.kind !== 'course' && G.kind !== 'lots';
+    (veh ? (G.vehicles || []).map(function(v, vi){ return vi; }) : ['']).forEach(function(vi){ var per = [], ok = true;
+      for (var k = 0; k < cd.n; k++){ var Ik = trTruckIn(cd, k); delete Ik.vtype; Ik.vforce = vi; var q = buyQuote(G, Ik); q.carrier = c.name; q.c = c; q.G = G; q = buyAdj(q, G, Ik, c); per.push(q); if (!q.ok) ok = false; }
+      out.push({ key:G.id+'|'+vi, G:G, label:(G.label || 'Grille')+(veh ? ' · '+((G.vehicles || [])[vi] || {}).label : ''), per:per, ok:ok, price:ok ? E.r2(per.reduce(function(a, q){ return a + q.price; }, 0)) : null, why:ok ? [] : uniqA([].concat.apply([], per.filter(function(q){ return !q.ok; }).map(function(q){ return q.why || []; }))) }); }); });
+  return out; }
+function trManX(){ var M = (trIn() || {}).buyMan; if (!M || !M.cid) return null; var c = trManCar(M.cid); if (!c) return null;
+  var o = M.key ? trManOpts(c).filter(function(x){ return x.key === M.key; })[0] : null, fp = trNum(M.price), forced = !!M.force && fp !== null && fp > 0;
+  var price = forced ? fp : (o && o.ok ? o.price : null);
+  return { id:'man', man:true, forced:forced, c:c, carrier:c.name, opt:o, per:o ? o.per.filter(function(q){ return q.ok; }) : [], gridPrice:o && o.ok ? o.price : null, price:price, ok:price !== null, unk:!!(o && o.per.some(function(q){ return q.unk; })) }; }
+function trBuyPicked(B){ var MX = trManX(); if (MX && MX.ok) return { x:MX, picked:true, man:true }; var P = ST.trPick, ok = B ? B.ok : []; if (P){ var x = ok.filter(function(o){ return o.id === P; })[0]; if (x) return { x:x, picked:true }; } return ok[0] ? { x:ok[0], picked:false } : null; }
 function trWhat(cd){ return cd ? (cd.n > 1 ? cd.n+' × ' : '')+cd.t.label : ''; }
 /* ---- écrans ---- */
 function trStepOk(s){ var T = trTot(), cd = trCand();
@@ -5205,7 +5217,7 @@ function trStepper(){ var ST0 = trSteps(), cur = trStep(), i0 = ST0.map(function
 function trNav(){ var ST0 = trSteps(), i = ST0.map(function(x){ return x[0]; }).indexOf(trStep()), pv = ST0[i - 1], nx = ST0[i + 1], why = '';
   if (nx && !trStepOk(nx[0])) why = nx[0] === 'chg' ? 'Ajouter au moins un colis avec ses trois dimensions.' : 'Aucun camion du référentiel ne prend ces colis avec ces contraintes.';
   var I = trIn(), sv = role() !== 'lecture' && !(ST.trRO && trLocked(I.tstatus)) ? '<button class="btn" data-trdraft>'+(I.tid ? 'Enregistrer les modifications' : 'Enregistrer le brouillon')+'</button>' : '';
-  return '<div class="nextbar">'+(pv ? '<button class="btn" data-trstep="'+pv[0]+'">← '+pv[1]+'</button>' : '')+'<span class="why">'+esc(why || (I.savedAt ? 'Enregistré à '+I.savedAt : I.tid ? (TRST[I.tstatus] || 'Enregistré') : ''))+'</span>'+sv+(nx ? '<button class="btn pri" data-trstep="'+nx[0]+'"'+(why ? ' disabled' : '')+'>Étape suivante : '+nx[1]+' →</button>' : '')+'</div>'; }
+  return '<div class="nextbar">'+(pv ? '<button class="btn" data-trstep="'+pv[0]+'">← '+pv[1]+'</button>' : '')+'<span class="why"'+(why ? ' data-why="1"' : '')+'>'+esc(why || (I.savedAt ? 'Enregistré à '+I.savedAt : I.tid ? (TRST[I.tstatus] || 'Enregistré') : 'Enregistrement automatique à la sortie de l\'étape 1'))+'</span>'+sv+(nx ? '<button class="btn pri" data-trstep="'+nx[0]+'"'+(why ? ' disabled' : '')+'>Étape suivante : '+nx[1]+' →</button>' : '')+'</div>'; }
 function vTrWiz(){ if (ST.trLand) return vTrLand(); var V = ST.trDone, s = trStep();
   var ban = V ? '<div class="tr-done"><span class="ok-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Validé</b><span>Transport enregistré à '+esc(V.at)+' : vente <b>'+eur(V.total)+' HT</b>'+(V.buy ? ' · achat '+eur(V.buy)+' ('+esc(V.carrier)+') · marge <b class="'+mgClass(V.pc)+'">'+fr(V.pc, 1)+' %</b>' : '')+'</span><span class="sp"></span><button class="btn sm" data-trhome>Tous les devis</button><button class="btn sm g" data-trnew>Nouveau devis</button></div>' : '';
   var h = '<section class="view trw"><div class="trw-back"><button class="lnk" data-trhome>← Tous les devis transport</button>'+(trIn().tid ? '<b class="small">'+esc(trIn().tnum || '')+'</b><span class="pill">'+esc(TRST[trIn().tstatus] || '')+'</span>' : '')+'</div>'+ban+trStepper();
@@ -5286,11 +5298,24 @@ function vTrAch(){ var cd = trCand(), B = trBuy(), sell = trSellVal(true), P = t
       '<button class="btn sm'+(on ? '' : ' pri')+'" data-trpick="'+esc(x.id)+'">'+(on ? 'Retenu ✓' : 'Retenir')+'</button></div>'; }).join('')+'</div>'+(B.ok.slice(0, 3).some(function(x){ return x.unk; }) ? '<p class="small muted" style="margin:6px 0 0">* débord A → B non renseigné dans la grille : prix A → A, à confirmer.</p>' : '');
   h += '<div class="tw" style="margin-top:14px"><table class="buy-t"><thead><tr><th class="c">Rang</th><th>Transporteur</th><th>Solution</th><th class="n">Achat HT</th></tr></thead><tbody>'+B.L.map(function(x, r){
     return '<tr'+(x.ok ? (r < 3 ? ' class="top3"' : '') : ' class="excl"')+'><td class="c">'+(x.ok ? '<span class="rk'+(r < 3 ? ' on' : '')+'">'+(r + 1)+'</span>' : '')+'</td><td>'+esc(x.carrier)+'</td><td class="small">'+(x.ok ? esc(x.per.map(function(q, k){ return (cd.n > 1 ? 'C'+(k + 1)+' : ' : '')+q.G.label+' · '+q.what; }).join(' | ')) : '<span class="muted">'+esc(uniqA(x.why).slice(0, 2).join(' · '))+'</span>')+'</td><td class="n">'+(x.ok ? n2(x.price) : '—')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  h += trManBlock(sell);
   return h + '</div></div>'; }
+function trManBlock(sell){ var I = trIn(), M = I.buyMan || {}, X = trManX(), C = carriers().filter(function(c){ return c.active !== false; }).sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }), c = M.cid ? trManCar(M.cid) : null, O = c ? trManOpts(c) : [];
+  var h = '<div class="tr-man'+(X && X.ok ? ' pick' : '')+'"><div class="tr-man-h"><b>Autre solution</b><span class="small muted">choisir un transporteur hors préconisations, puis le type de transport : le prix vient de sa grille</span></div><div class="tr-man-f">'+
+    '<label class="fld"><span>Transporteur</span><select id="trm_c"><option value="">— choisir —</option>'+C.map(function(x){ var id = x.id || x.name; return '<option value="'+esc(id)+'"'+(id === M.cid ? ' selected' : '')+'>'+esc(x.name)+'</option>'; }).join('')+'</select></label>'+
+    (c ? '<label class="fld"><span>Type de transport</span><select id="trm_o"><option value="">— choisir —</option>'+O.map(function(o){ return '<option value="'+esc(o.key)+'"'+(o.key === M.key ? ' selected' : '')+'>'+esc(o.label)+' · '+(o.ok ? n2(o.price)+' €' : 'non applicable')+'</option>'; }).join('')+'</select></label>' : '')+
+    (c ? '<label class="ck tr-man-ck"><input type="checkbox" id="trm_f"'+(M.force ? ' checked' : '')+'> Forcer le prix</label>' : '')+
+    (c && M.force ? '<label class="fld"><span>Prix convenu avec le transporteur (€ HT)</span><input id="trm_p" inputmode="decimal" class="num" value="'+esc(M.price || '')+'" placeholder="ex. 380"></label>' : '')+'</div>';
+  if (c){ var o = X && X.opt; if (o && !o.ok) h += '<p class="small neg" style="margin:6px 0 0">Grille non applicable : '+esc(o.why.slice(0, 2).join(' · '))+(M.force ? '' : '. Cocher « Forcer le prix » pour saisir le prix convenu.')+'</p>';
+    if (X && X.ok){ var mg = sell !== null ? E.r2(sell - X.price) : null;
+      h += '<div class="tr-man-r"><span>Retenu : <b>'+esc(X.carrier)+'</b> · '+eur(X.price)+' HT'+(X.forced ? ' <span class="pill">prix forcé</span>'+(X.gridPrice !== null ? ' <span class="small muted">grille '+n2(X.gridPrice)+' €</span>' : '') : '')+(mg !== null ? ' · marge <b class="'+mgClass(mg / sell * 100)+'">'+(mg >= 0 ? '+' : '')+n2(mg)+' € · '+fr(mg / sell * 100, 1)+' %</b>' : '')+'</span>'+
+        (function(R){ return R.name || R.phone ? '<span class="small">'+(R.resa ? 'Réservation : ' : 'Contact : ')+[R.name ? esc(R.name) : '', telA(R.phone)].filter(Boolean).join(' · ')+'</span>' : ''; })(carResa(X.c))+
+        '<span class="sp"></span>'+(X.per.length ? '<button class="o3-i" data-trinfo="man" aria-label="Détail de la solution">i</button>' : '')+'<button class="btn sm g" data-trmanx>Revenir aux préconisations</button></div>'; } }
+  return h + '</div>'; }
 /* contact pour réserver le transport (fiche transporteur), à défaut le contact général */
 function carResa(c){ c = c || {}; var r = c.resaName || c.resaPhone || c.resaEmail; return { resa:!!r, name:r ? c.resaName : c.contact, phone:r ? c.resaPhone : c.phone, email:r ? c.resaEmail : c.email, note:c.resaNote || '' }; }
 function telA(t){ return t ? '<a href="tel:'+esc(String(t).replace(/[\s.]/g, ''))+'">'+esc(t)+'</a>' : ''; }
-function trInfoOpen(id){ var B = trBuy(), x = B && B.L.filter(function(o){ return o.id === id; })[0], box = $('modal'); if (!x || !box) return; var cd = trCand(), sell = trSellVal(true), mg = sell !== null ? E.r2(sell - x.price) : null, c = x.c || {}, G0 = (x.per[0] || {}).G || {};
+function trInfoOpen(id){ var B = trBuy(), x = id === 'man' ? trManX() : B && B.L.filter(function(o){ return o.id === id; })[0], box = $('modal'); if (!x || !box) return; var cd = trCand(), sell = trSellVal(true), mg = sell !== null ? E.r2(sell - x.price) : null, c = x.c || {}, G0 = (x.per[0] || {}).G || {};
   var sec = function(t){ return '<tr class="bx-s"><th colspan="2">'+t+'</th></tr>'; }, row = function(l, v, cls){ return v === '' || v === null || v === undefined ? '' : '<tr'+(cls ? ' class="'+cls+'"' : '')+'><th>'+l+'</th><td>'+v+'</td></tr>'; }, amt = function(v){ return '<span class="bx-n">'+n2(v)+' €</span>'; };
   var dt = function(d){ return d ? d.split('-').reverse().join('/') : ''; }, val = G0.validFrom || G0.validTo ? (G0.validFrom ? 'du '+dt(G0.validFrom) : '')+(G0.validTo ? ' au '+dt(G0.validTo) : '') : '';
   var notes = [];
@@ -5304,6 +5329,7 @@ function trInfoOpen(id){ var B = trBuy(), x = B && B.L.filter(function(o){ retur
     else h += row('Calcul', esc(q.detail || ''));
     if (cd.n > 1) h += row('Total camion '+(k + 1), amt(q.price), 'bx-t');
     (q.notes || []).forEach(function(n){ if (notes.indexOf(n) < 0) notes.push(n); }); });
+  if (x.forced) h += row('Prix de la grille', x.gridPrice !== null ? amt(x.gridPrice) : 'non applicable')+row('Prix forcé (convenu avec le transporteur)', amt(x.price));
   h += row('Prix d\'achat HT', amt(x.price), 'bx-t');
   if (mg !== null) h += sec('Marge')+row('Prix de vente HT', amt(sell))+row('Marge', '<span class="bx-n '+mgClass(mg / sell * 100)+'">'+(mg >= 0 ? '+' : '')+n2(mg)+' €</span>')+row('Taux de marge', '<span class="mgp '+mgClass(mg / sell * 100)+'">'+fr(mg / sell * 100, 1)+' %</span>');
   var NR = '<span class="muted">non renseigné</span>';
@@ -5312,7 +5338,7 @@ function trInfoOpen(id){ var B = trBuy(), x = B && B.L.filter(function(o){ retur
   if (notes.length) h += sec('À vérifier')+notes.map(function(n){ return '<tr class="bx-w"><td colspan="2">'+esc(n)+'</td></tr>'; }).join('');
   box.innerHTML = '<div class="mbox mbox-s bi" role="dialog" aria-modal="true" aria-labelledby="bi-t"><div class="mhead"><div><span class="lbl">Détail de la solution</span><h2 id="bi-t">'+esc(x.carrier)+' · '+eur(x.price)+' HT</h2></div><div class="row"><button class="btn" data-buyinfoclose>Fermer</button></div></div><div class="mbody">'+
     '<table class="bx"><tbody>'+h+'</tbody></table>'+
-    (role() === 'lecture' || (ST.trRO && trLocked((trIn() || {}).tstatus)) ? '' : '<div class="row" style="margin-top:12px"><button class="btn pri" data-trpick="'+esc(x.id)+'" data-buyinfoclose>Retenir ce transporteur</button></div>')+'</div></div>';
+    (role() === 'lecture' || x.man || (ST.trRO && trLocked((trIn() || {}).tstatus)) ? '' : '<div class="row" style="margin-top:12px"><button class="btn pri" data-trpick="'+esc(x.id)+'" data-buyinfoclose>Retenir ce transporteur</button></div>')+'</div></div>';
   box.hidden = false; document.body.classList.add('noscroll'); var b = box.querySelector('[data-buyinfoclose]'); if (b) b.focus(); }
 function trSynData(){ var I = trIn(), cd = trCand(), V = trSell(), B = trBuy(), P = trBuyPicked(B), sell = trSellVal(), buy = P ? P.x.price : null;
   var mg = sell !== null && buy !== null ? E.r2(sell - buy) : null; return { I:I, cd:cd, V:V, B:B, P:P, sell:sell, buy:buy, mg:mg, pc:mg !== null && sell ? mg / sell * 100 : null }; }
@@ -5771,7 +5797,7 @@ function trDoc(){ var D = trSynData(), I = D.I, T = trTot(), cd = D.cd;
       return { truck:(cd.n > 1 ? 'Camion '+(k + 1)+' · ' : '')+v.label, total:q.total, lines:[{ l:'Forfait '+(q.half ? '½ journée' : 'journée')+(q.day ? ' (flux A → B)' : ''), q:'', u:'', v:q.base }, { l:'Heures supplémentaires', q:fr(q.xh)+' h', u:fr(+v.h || 0, 2)+' €/h', v:E.r2(q.xh * (+v.h || 0)) },
         { l:'Kilomètres au-delà de '+q.kmi+' km inclus', q:fr(q.xk, 0)+' km', u:fr(+v.km || 0, 2)+' €/km', v:E.r2(q.xk * (+v.km || 0)) }].concat(q.man ? [{ l:'Manutentionnaire', q:'', u:'', v:q.man }] : []) }; });
     else if (D.sell !== null) t.price = [{ truck:'Prix hors grille', total:D.sell, lines:trNum(I.sellMan) > 0 || D.buy === null ? [{ l:'Prix de vente saisi', q:'', u:'', v:D.sell }] : [{ l:'Achat retenu'+(D.P ? ' · '+D.P.x.carrier : ''), q:'', u:'', v:D.buy }, { l:'Coefficient appliqué', q:'× '+fr(+I.sellK || 1.3, 2), u:'', v:E.r2(D.sell - D.buy) }] }]; }
-  if (D.P){ t.buyCarrier = D.P.x.carrier; t.buyWhat = D.P.x.per.map(function(q){ return q.what; }).join(' | '); t.buyPrice = D.P.x.price; t.buyPicked = !!D.P.picked; t.marge = D.mg; t.margePct = D.pc === null ? null : Math.round(D.pc * 10) / 10; }
+  if (D.P){ t.buyCarrier = D.P.x.carrier; t.buyWhat = D.P.x.per.map(function(q){ return q.what; }).filter(Boolean).join(' | ') || (D.P.x.forced ? 'prix forcé' : ''); t.buyForced = !!D.P.x.forced; t.buyManual = !!D.P.man; t.buyPrice = D.P.x.price; t.buyPicked = !!D.P.picked; t.marge = D.mg; t.margePct = D.pc === null ? null : Math.round(D.pc * 10) / 10; }
   return { t:t, D:D }; }
 function trId(t){ return t.num || 'TR-'+String(t.id || '').slice(0, 6).toUpperCase(); }
 /* ADV qui a paramétré le devis (créateur), date de création et dernière modification */
@@ -5782,9 +5808,19 @@ function trAdvOf(t){ var c = trWho(t.createdBy, t.createdByName), u = t.updatedB
 function trAdv(){ var I = trIn(), t = I.tid ? ((ST.transports || []).filter(function(x){ return x.id === I.tid; })[0] || ST.trRef) : null, P = STORE.profile || {};
   if (!t) return { who:trWho(P.email, P.name), crt:'devis non enregistré', upd:'' };
   return trAdvOf(t); }
+/* ---- enregistrement automatique : à la sortie de l'étape 1, puis toutes les 10 s si le devis a changé ---- */
+function trSig(){ return JSON.stringify([trInSnap(), ST.trPick || null, trStep()]); }
+function trCanAuto(){ var I = ST.trIn; return !!I && ST.module === 'trp' && !ST.trLand && role() !== 'lecture' && !(ST.trRO && trLocked(I.tstatus)) && !TRW.asv; }
+function trAutoSave(first){ if (!trCanAuto()) return; var I = trIn(); if ($('tform')) trSave(); var sig = trSig(); if (!first && I.lastSig === sig) return;
+  var X = trDoc(), t = X.t; t.status = I.tstatus && I.tstatus !== 'brouillon' ? I.tstatus : 'brouillon'; TRW.asv = true; var isNew = !I.tid;
+  trSaveDoc(t).then(function(){ TRW.asv = false; I.lastSig = sig; I.savedAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    if (isNew){ toast('Devis enregistré : '+(I.tnum || '')+' · retrouvable dans la liste des devis'); render(); }
+    else { var w = document.querySelector('.nextbar .why'); if (w && !w.dataset.why) w.textContent = 'Enregistré à '+I.savedAt; } },
+    function(e){ TRW.asv = false; var w = document.querySelector('.nextbar .why'); if (w) w.textContent = 'Enregistrement automatique impossible : '+e.message; }); }
+setInterval(function(){ var I = ST.trIn; if (!I || !trCanAuto() || !I.tid) return; if ($('tform')) trSave(); if (I.lastSig === undefined){ I.lastSig = trSig(); return; } if (trSig() !== I.lastSig) trAutoSave(false); }, 10000);
 function trSaveDoc(t){ var I = trIn(); if (!I.tid){ I.tnum = chNewNum().replace(/^CH/, 'TR'); t.num = I.tnum; } return (I.tid ? STORE.updateTransport(I.tid, t).then(function(){ return I.tid; }) : STORE.addTransport(t)).then(function(id){ I.tid = id; I.tstatus = t.status; ST.transports = null; loadTransports(); return id; }); }
 function trDraft(){ if (role() === 'lecture') return; if ($('tform')) trSave(); var I = trIn(), X = trDoc(), t = X.t; t.status = I.tstatus && I.tstatus !== 'brouillon' ? I.tstatus : 'brouillon';
-  trSaveDoc(t).then(function(){ I.savedAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }); toast(t.status === 'brouillon' ? 'Brouillon enregistré' : 'Modifications enregistrées'); render(); }, function(e){ toast('Enregistrement impossible : '+e.message); }); }
+  trSaveDoc(t).then(function(){ I.lastSig = trSig(); I.savedAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' }); toast(t.status === 'brouillon' ? 'Brouillon enregistré' : 'Modifications enregistrées'); render(); }, function(e){ toast('Enregistrement impossible : '+e.message); }); }
 /* reprise d'un devis : brouillon ou transport validé (anciens transports : reconstruits depuis leurs champs) */
 function trOpen(id){ var t = (ST.transports || []).filter(function(x){ return x.id === id; })[0]; if (!t) return;
   var I = t.inp ? clone(t.inp) : { ag:t.ag, cm:t.cm || '', cmd:t.cmd || '', date:t.date || '', cp:t.cp || '', ville:t.ville || '', z78:'', h:String(t.h || ''), km:String(t.km || ''), hayon:!!t.hayon, grue:!!t.grue, man:!!t.man, flux:t.flux || 'aa', obs:t.obs || '',
@@ -6479,7 +6515,8 @@ function buyQuote(G, I){
   }
   var best = null, rej = [], VL = G.vehicles || [];
   /* type de camion choisi au chargement : seuls les véhicules de la grille rattachés à ce type sont tarifés */
-  if (I.vtype){ VL = VL.filter(function(v){ return vType(v) === I.vtype; }); if (!VL.length) return { ok:false, zone:z.code, why:['pas de « '+(I.vtLabel || I.vtype)+' » dans cette grille'] }; }
+  if (I.vforce !== undefined && I.vforce !== null && I.vforce !== ''){ VL = VL[+I.vforce] ? [VL[+I.vforce]] : []; if (!VL.length) return { ok:false, zone:z.code, why:['véhicule introuvable dans la grille'] }; }
+  else if (I.vtype){ VL = VL.filter(function(v){ return vType(v) === I.vtype; }); if (!VL.length) return { ok:false, zone:z.code, why:['pas de « '+(I.vtLabel || I.vtype)+' » dans cette grille'] }; }
   VL.forEach(function(v){ var why = [];
     if (I.grue && !v.grue) why.push('pas de grue'); if (v.kg && kg > +v.kg) why.push(kg+' kg > '+v.kg); if (v.pal && pal > +v.pal) why.push(pal+' pal. > '+v.pal);
     if (v.len && len > +v.len) why.push('longueur > '+v.len); if (v.vol && vol > +v.vol) why.push(n2(vol)+' m³ > '+v.vol); if (I.hayon && !v.hayon && !v.grue) why.push('pas de hayon');
@@ -6497,11 +6534,15 @@ function buyQuote(G, I){
   return best || { ok:false, zone:z.code, why:rej.length ? rej : ['aucun véhicule dans la grille'] };
 }
 function buyAll(I){ var out = []; carriers().forEach(function(c){ if (c.active === false) return; (c.grids || []).forEach(function(G){ if (G.active === false) return; var q = buyQuote(G, I); q.carrier = c.name; q.c = c; q.G = G;
+  q = buyAdj(q, G, I, c); out.push(q); }); }); return out; }
+/* ajustements d'une cotation : débord A → B, grille échue */
+function buyAdj(q, G, I, c){
   if (q.ok && I.flux === 'ab'){ var ab = abInfo(G);
     if (ab.no){ q = { ok:false, zone:q.zone, why:['livraison A → B non proposée par cette grille'], carrier:c.name, c:c, G:G }; }
     else if (ab.sup){ q.price = E.r2(q.price + ab.sup); if (q.parts) q.parts.push(['Débord A → B (1ère heure)', ab.sup]); q.detail += ' + débord A → B (1ère heure) '+n2(ab.sup)+' = '+n2(q.price); q.what += ' · A → B'; }
     else { q.unk = true; q.notes = (q.notes || []).concat('Débord A → B non renseigné dans la grille : prix A → A, à confirmer avec le transporteur'); q.what += ' · A → B'; q.detail += ' · débord A → B non renseigné dans la grille : à confirmer avec le transporteur'; } }
-  if (q.ok && G.validTo && G.validTo < new Date().toISOString().slice(0, 10)){ q.expired = true; q.notes = (q.notes || []).concat('Grille échue le '+G.validTo.split('-').reverse().join('/')); q.detail += ' · grille échue le '+G.validTo.split('-').reverse().join('/'); } out.push(q); }); }); return out; }
+  if (q.ok && G.validTo && G.validTo < new Date().toISOString().slice(0, 10)){ q.expired = true; q.notes = (q.notes || []).concat('Grille échue le '+G.validTo.split('-').reverse().join('/')); q.detail += ' · grille échue le '+G.validTo.split('-').reverse().join('/'); }
+  return q; }
 /* Achat : détail d'une solution (fenêtre ouverte par le picto i) */
 var BUY = { ok:[], sell:null, mod:false, flux:'aa' };
 function buyInfoOpen(i){
@@ -7104,7 +7145,7 @@ document.addEventListener('click', function(e){
   if (d.cdfl){ ST.modal = { cdf:{ pdf:d.cdfl, all:false } }; renderModal(); return; }
   if (d.savgo !== undefined){ ST.ent = null; ST.gearOpen = false; ST.module = 'sav'; if (d.savgo === 'adv') SAV.tab = 'adv'; else if (d.savgo === 'quiz'){ if (!SAV.list) savLoad().then(function(){ qzStart(SAV.set); render(); }); else qzStart(SAV.set); } render(); window.scrollTo(0,0); return; }
   if (d.svset){ if (SAV.mode === 'quiz' && SAV.tab === 'q') qzCapture(); SAV.tab = 'q'; if (SAV.mode === 'quiz') qzStart(d.svset); else SAV.set = d.svset; render(); return; }
-  if (d.trstep){ if (t.disabled) return; if ($('tform')) trSave(); ST.trStep = d.trstep; render(); window.scrollTo(0, 0); return; }
+  if (d.trstep){ if (t.disabled) return; if ($('tform')) trSave(); var from = trStep(); ST.trStep = d.trstep; render(); window.scrollTo(0, 0); if (ST.trIn && (ST.trIn.tid || (from === 'dem' && d.trstep !== 'dem'))) trAutoSave(!ST.trIn.tid); return; }
   if (d.trnew2 !== undefined){ ST.trRO = false; ST.trRef = null; ST.trIn = null; ST.trLand = false; ST.trStep = 'dem'; ST.trDone = null; ST.trPick = null; TRW.cache = null; TRW.k = 0; render(); window.scrollTo(0, 0); return; }
   if (d.trcont !== undefined){ ST.trLand = false; render(); window.scrollTo(0, 0); return; }
   if (ST.module === 'trp' && ST.trRO && trLocked((ST.trIn || {}).tstatus) && (d.trpal !== undefined || d.tradd !== undefined || d.trcdel !== undefined || d.trclear !== undefined || d.trall || d.trveh || d.trpick || d.trsk || d.tr3reset !== undefined || d.trdraft !== undefined || d.a === 'addTr' )){ toast('Devis en lecture seule : cliquer sur « Modifier » pour le reprendre'); return; }
@@ -7130,7 +7171,8 @@ document.addEventListener('click', function(e){
   if (d.trveh){ trIn().vt = d.trveh; TRW.k = 0; render(); return; }
   if (d.trk !== undefined){ TRW.k = +d.trk; render(); return; }
   if (d.trv){ TRW.view = d.trv; render(); return; }
-  if (d.trpick){ if (d.buyinfoclose !== undefined) buyInfoClose(); ST.trPick = ST.trPick === d.trpick && d.buyinfoclose === undefined ? null : d.trpick; render(); return; }
+  if (d.trmanx !== undefined){ trIn().buyMan = null; render(); return; }
+  if (d.trpick){ if (d.buyinfoclose !== undefined) buyInfoClose(); trIn().buyMan = null; ST.trPick = ST.trPick === d.trpick && d.buyinfoclose === undefined ? null : d.trpick; render(); return; }
   if (d.trinfo){ trInfoOpen(d.trinfo); return; }
   if (d.trpdf !== undefined){ trPdf(); return; }
   if (d.trsk){ var IK = trIn(); IK.sellK = +d.trsk; IK.sellMan = ''; render(); return; }
@@ -7362,6 +7404,12 @@ document.addEventListener('click', function(e){
   else if (a === 'mypw') changeMyPassword();
 });
 document.addEventListener('change', function(e){
+  if (e.target && /^trm_[cofp]$/.test(e.target.id) && ST.module === 'trp'){ var IM = trIn(), tg = e.target, M = IM.buyMan || {};
+    if (tg.id === 'trm_c') IM.buyMan = tg.value ? { cid:tg.value, key:'', force:false, price:'' } : null;
+    else if (tg.id === 'trm_o'){ M.key = tg.value; IM.buyMan = M; }
+    else if (tg.id === 'trm_f'){ M.force = tg.checked; IM.buyMan = M; }
+    else { M.price = tg.value.replace(/\s/g, '').replace(',', '.'); IM.buyMan = M; }
+    if (IM.buyMan) ST.trPick = null; render(); return; }
   if (e.target && e.target.dataset && e.target.dataset.trsel !== undefined){ TRW.sel = TRW.sel || {}; TRW.sel[e.target.dataset.trsel] = e.target.checked; render(); return; }
   if (e.target && e.target.dataset && e.target.dataset.trselall !== undefined){ var on = e.target.checked; TRW.sel = {}; if (on) trItems().forEach(function(_, i){ TRW.sel[i] = true; }); render(); return; }
   if (e.target && e.target.id === 'trgsup'){ ST.trGsup = e.target.value; render(); return; }

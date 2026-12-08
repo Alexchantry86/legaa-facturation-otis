@@ -107,6 +107,11 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 - Demande de transport : 3 solutions d'achat en blocs simplifiés (rang, transporteur, prix, marge, véhicule) avec picto (i) ouvrant le détail du calcul ; tableau des solutions classé (rang 1, 2, 3…).
 - Facturer : sélecteur de période sur fond blanc.
 
+## v8.7 — Enregistrement automatique, autre solution d'achat
+
+- Devis transport : enregistrement automatique en brouillon dès la sortie de l'étape 1 (le devis apparaît dans la liste avec son ID), puis toutes les 10 s si quelque chose a changé, et à chaque changement d'étape. L'heure du dernier enregistrement s'affiche en bas. Pas d'enregistrement automatique pour un devis validé, facturé ou annulé (lecture seule).
+- Étape Achat, bloc « Autre solution » : choisir un transporteur hors préconisations, puis un type de transport parmi ses grilles (chaque véhicule de chaque grille) ; le prix vient de la grille. Case « Forcer le prix » : saisie du prix convenu avec le transporteur, utilisé pour la marge, la synthèse et le PDF. « Revenir aux préconisations » annule ce choix. Le devis garde buyForced / buyManual.
+
 ## v8.6 — Contact pour réserver visible
 
 - Page d'un transporteur : bandeau « Contact pour réserver » en tête, au-dessus des grilles, avec un bouton Renseigner / Modifier qui ouvre la fiche.
