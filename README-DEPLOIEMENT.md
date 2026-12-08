@@ -107,6 +107,10 @@ Remplacer les fichiers modifiés sur GitHub (Upload files → Commit). Si `fires
 - Demande de transport : 3 solutions d'achat en blocs simplifiés (rang, transporteur, prix, marge, véhicule) avec picto (i) ouvrant le détail du calcul ; tableau des solutions classé (rang 1, 2, 3…).
 - Facturer : sélecteur de période sur fond blanc.
 
+## v8.8 — Autre solution sur un devis validé
+
+- Devis validé, facturé ou annulé : le bloc « Autre solution » n'affiche plus de champs inactifs. Il montre la solution retenue hors préconisations s'il y en a une, sinon il indique de passer par « Modifier (repasser en brouillon) ».
+
 ## v8.7 — Enregistrement automatique, autre solution d'achat
 
 - Devis transport : enregistrement automatique en brouillon dès la sortie de l'étape 1 (le devis apparaît dans la liste avec son ID), puis toutes les 10 s si quelque chose a changé, et à chaque changement d'étape. L'heure du dernier enregistrement s'affiche en bas. Pas d'enregistrement automatique pour un devis validé, facturé ou annulé (lecture seule).

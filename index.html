@@ -14,7 +14,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pilotage">
-<!-- Version : v8.7 · 08/12/2026 (Devis transport : enregistrement automatique dès l'étape 1 puis toutes les 10 s ; achat : autre transporteur et type de transport, prix forcé) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
+<!-- Version : v8.8 · 08/12/2026 (Achat : bloc Autre solution en lecture seule sur un devis validé)
+     v8.7 · 08/12/2026 (Devis transport : enregistrement automatique dès l'étape 1 puis toutes les 10 s ; achat : autre transporteur et type de transport, prix forcé) — fichier unique ; seul config.js (configuration Firebase) reste séparé -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -5300,7 +5301,8 @@ function vTrAch(){ var cd = trCand(), B = trBuy(), sell = trSellVal(true), P = t
     return '<tr'+(x.ok ? (r < 3 ? ' class="top3"' : '') : ' class="excl"')+'><td class="c">'+(x.ok ? '<span class="rk'+(r < 3 ? ' on' : '')+'">'+(r + 1)+'</span>' : '')+'</td><td>'+esc(x.carrier)+'</td><td class="small">'+(x.ok ? esc(x.per.map(function(q, k){ return (cd.n > 1 ? 'C'+(k + 1)+' : ' : '')+q.G.label+' · '+q.what; }).join(' | ')) : '<span class="muted">'+esc(uniqA(x.why).slice(0, 2).join(' · '))+'</span>')+'</td><td class="n">'+(x.ok ? n2(x.price) : '—')+'</td></tr>'; }).join('')+'</tbody></table></div>';
   h += trManBlock(sell);
   return h + '</div></div>'; }
-function trManBlock(sell){ var I = trIn(), M = I.buyMan || {}, X = trManX(), C = carriers().filter(function(c){ return c.active !== false; }).sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }), c = M.cid ? trManCar(M.cid) : null, O = c ? trManOpts(c) : [];
+function trManBlock(sell){ var I = trIn(); if (role() === 'lecture' || (ST.trRO && trLocked(I.tstatus))){ var XR = trManX(); return XR && XR.ok ? '<div class="tr-man pick"><div class="tr-man-r"><span>Solution retenue hors préconisations : <b>'+esc(XR.carrier)+'</b>'+(XR.opt ? ' · '+esc(XR.opt.label) : '')+' · '+eur(XR.price)+' HT'+(XR.forced ? ' <span class="pill">prix forcé</span>' : '')+'</span></div></div>' : '<p class="small muted" style="margin:14px 0 0">Devis '+esc((TRST[I.tstatus] || '').toLowerCase())+' : pour choisir une autre solution ou forcer le prix, cliquer sur « Modifier (repasser en brouillon) » en haut du devis.</p>'; }
+  var M = I.buyMan || {}, X = trManX(), C = carriers().filter(function(c){ return c.active !== false; }).sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }), c = M.cid ? trManCar(M.cid) : null, O = c ? trManOpts(c) : [];
   var h = '<div class="tr-man'+(X && X.ok ? ' pick' : '')+'"><div class="tr-man-h"><b>Autre solution</b><span class="small muted">choisir un transporteur hors préconisations, puis le type de transport : le prix vient de sa grille</span></div><div class="tr-man-f">'+
     '<label class="fld"><span>Transporteur</span><select id="trm_c"><option value="">— choisir —</option>'+C.map(function(x){ var id = x.id || x.name; return '<option value="'+esc(id)+'"'+(id === M.cid ? ' selected' : '')+'>'+esc(x.name)+'</option>'; }).join('')+'</select></label>'+
     (c ? '<label class="fld"><span>Type de transport</span><select id="trm_o"><option value="">— choisir —</option>'+O.map(function(o){ return '<option value="'+esc(o.key)+'"'+(o.key === M.key ? ' selected' : '')+'>'+esc(o.label)+' · '+(o.ok ? n2(o.price)+' €' : 'non applicable')+'</option>'; }).join('')+'</select></label>' : '')+
